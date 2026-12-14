@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bicep:
+    name: Bicep (build + lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Bicep CLI
+        run: |
+          curl -sSLo "$RUNNER_TEMP/bicep" https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
+          chmod +x "$RUNNER_TEMP/bicep" && sudo mv "$RUNNER_TEMP/bicep" /usr/local/bin/bicep
+
+      - name: Build and lint every lab
+        run: |
+          set -e
+          find labs -name '*.bicep' -print0 | while IFS= read -r -d '' f; do
+            echo "::group::$f"
+            bicep build "$f" --stdout > /dev/null
+            bicep lint "$f"
+            echo "::endgroup::"
+          done
+
+  powershell:
+    name: PowerShell (PSScriptAnalyzer)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Force
+          $results = Invoke-ScriptAnalyzer -Path ./labs -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
+          $results | Format-Table -AutoSize
+          if ($results) { throw "$(@($results).Count) PSScriptAnalyzer finding(s)." }
