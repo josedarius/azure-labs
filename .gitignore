@@ -1,0 +1,9 @@
+# Bicep build output
+labs/**/*.json
+
+# Local parameter files with your own values
+*.local.bicepparam
+*.local.ps1
+
+.DS_Store
+.vscode/
