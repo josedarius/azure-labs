@@ -73,18 +73,9 @@ no range overlaps another spoke or the hub. Try it: change one spoke's `addressP
 the hub, run the deploy again, and read the error. Catching that here takes a second. Catching it
 after two networks have been peered and filled with workloads takes a readdressing project.
 
-<details>
-<summary>Already have a hub from labs 01 or 02?</summary>
-
-Pass its resolver and firewall IPs, and every spoke picks them up:
-
-```powershell
-./deploy.ps1 -Location westeurope -Prefix lab04 -SpokesFile ./spokes.json `
-    -DnsServer 10.0.0.4 -FirewallPrivateIp 10.0.0.4
-```
-
-Use the IPs from your own deployment outputs.
-</details>
+In a full platform the hub also runs a DNS resolver and a firewall, as in labs 01 and 02. The
+module supports both: pass `-DnsServer` and `-FirewallPrivateIp`, and every spoke gets custom DNS and
+a default route to the firewall. The hub in this lab has neither, so leave them out here.
 
 ## Step 3: Test
 
