@@ -19,6 +19,8 @@ Each lab goes with a post or a learning path on [cloudwithdarius.de](https://clo
 | 06 | [A web app with no secrets](labs/06-web-app-managed-identity) | Beginner | App Service, managed identity, data-plane RBAC, shared keys off |
 | 07 | [Monitoring and alerts](labs/07-monitoring-and-alerts) | Beginner | Application Insights with Entra auth, availability tests, metric and log alerts |
 | 08 | [Budgets and cost alerts](labs/08-budgets-and-cost-alerts) | Beginner | Budgets, forecast alerts, action groups, cost data latency |
+| 09 | [From portal to code, your first Bicep file](labs/09-first-bicep-file) | Beginner | Bicep parameters, modules, .bicepparam files, what-if, repeatable deployments, drift |
+| 10 | [Policy as code, the landing zone baseline](labs/10-policy-baseline) | Intermediate | Custom initiatives, management group assignments, report-only rollout, remediation |
 
 More labs are added as the learning paths grow.
 
