@@ -12,6 +12,7 @@ Each lab goes with a post or a learning path on [cloudwithdarius.de](https://clo
 | # | Lab | Level | Topics |
 | --- | --- | --- | --- |
 | 01 | [Hub-spoke network with central DNS](labs/01-hub-spoke-central-dns) | Intermediate | VNet peering, DNS Private Resolver, Private Endpoints, Private DNS zones |
+| 02 | [Azure Firewall in the hub, with forced routing](labs/02-hub-firewall-forced-routing) | Intermediate | Azure Firewall, firewall policy, route tables, east-west traffic |
 
 More labs are added as the learning paths grow.
 
