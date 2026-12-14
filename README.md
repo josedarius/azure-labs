@@ -15,6 +15,7 @@ Each lab goes with a post or a learning path on [cloudwithdarius.de](https://clo
 | 02 | [Azure Firewall in the hub, with forced routing](labs/02-hub-firewall-forced-routing) | Intermediate | Azure Firewall, firewall policy, route tables, east-west traffic |
 | 03 | [Guardrails with Azure Policy](labs/03-policy-guardrails) | Beginner | Policy assignments, Deny effect, non-compliance messages, enforcement mode |
 | 04 | [Spoke vending](labs/04-spoke-vending) | Intermediate | Subscription-scope deployments, peering, NSG baseline, request validation, team RBAC |
+| 05 | [Hunting orphaned resources](labs/05-finops-orphaned-resources) | Beginner | FinOps, Resource Graph, safe clean-up with WhatIf |
 
 More labs are added as the learning paths grow.
 
