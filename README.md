@@ -18,6 +18,7 @@ Each lab goes with a post or a learning path on [cloudwithdarius.de](https://clo
 | 05 | [Hunting orphaned resources](labs/05-finops-orphaned-resources) | Beginner | FinOps, Resource Graph, safe clean-up with WhatIf |
 | 06 | [A web app with no secrets](labs/06-web-app-managed-identity) | Beginner | App Service, managed identity, data-plane RBAC, shared keys off |
 | 07 | [Monitoring and alerts](labs/07-monitoring-and-alerts) | Beginner | Application Insights with Entra auth, availability tests, metric and log alerts |
+| 08 | [Budgets and cost alerts](labs/08-budgets-and-cost-alerts) | Beginner | Budgets, forecast alerts, action groups, cost data latency |
 
 More labs are added as the learning paths grow.
 
