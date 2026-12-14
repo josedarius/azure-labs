@@ -16,6 +16,7 @@ Each lab goes with a post or a learning path on [cloudwithdarius.de](https://clo
 | 03 | [Guardrails with Azure Policy](labs/03-policy-guardrails) | Beginner | Policy assignments, Deny effect, non-compliance messages, enforcement mode |
 | 04 | [Spoke vending](labs/04-spoke-vending) | Intermediate | Subscription-scope deployments, peering, NSG baseline, request validation, team RBAC |
 | 05 | [Hunting orphaned resources](labs/05-finops-orphaned-resources) | Beginner | FinOps, Resource Graph, safe clean-up with WhatIf |
+| 06 | [A web app with no secrets](labs/06-web-app-managed-identity) | Beginner | App Service, managed identity, data-plane RBAC, shared keys off |
 
 More labs are added as the learning paths grow.
 
