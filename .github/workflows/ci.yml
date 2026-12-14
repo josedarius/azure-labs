@@ -45,3 +45,18 @@ jobs:
           $results = Invoke-ScriptAnalyzer -Path ./labs -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
           $results | Format-Table -AutoSize
           if ($results) { throw "$(@($results).Count) PSScriptAnalyzer finding(s)." }
+
+  python:
+    name: Python (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Ruff
+        run: |
+          pip install ruff
+          ruff check labs
