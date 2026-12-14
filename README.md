@@ -1,0 +1,43 @@
+# azure-labs
+
+[![CI](https://github.com/josedarius/azure-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/josedarius/azure-labs/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F6CBD.svg)](LICENSE)
+[![Blog](https://img.shields.io/badge/blog-cloudwithdarius.de-FFB000.svg)](https://cloudwithdarius.de/learn/)
+
+Hands-on Azure labs you deploy into your own subscription, test, break on purpose, and tear down again.
+Each lab goes with a post or a learning path on [cloudwithdarius.de](https://cloudwithdarius.de/learn/).
+
+## Labs
+
+| # | Lab | Level | Topics |
+| --- | --- | --- | --- |
+| 01 | [Hub-spoke network with central DNS](labs/01-hub-spoke-central-dns) | Intermediate | VNet peering, DNS Private Resolver, Private Endpoints, Private DNS zones |
+
+More labs are added as the learning paths grow.
+
+## How every lab works
+
+Each lab folder has the same four files:
+
+| File | Purpose |
+| --- | --- |
+| `README.md` | The walkthrough: what you build, why, and what to look for |
+| `deploy.ps1` | Deploys the lab. Every value is a parameter, nothing is tied to one subscription or region |
+| `test.ps1` | Checks that the lab works the way it should |
+| `cleanup.ps1` | Deletes everything the lab created. Supports `-WhatIf` |
+
+## What you need
+
+- An Azure subscription where you can create resource groups
+- PowerShell 7 and the Az modules: `Install-Module Az -Scope CurrentUser`
+- The [Bicep CLI](https://learn.microsoft.com/azure/azure-resource-manager/bicep/install)
+
+## About cost
+
+Labs use the smallest SKUs that still show the real behaviour, but they are not free. Run
+`cleanup.ps1` as soon as you are done. Use a subscription with a budget alert, and never run labs
+in a subscription that holds production workloads.
+
+## Licence
+
+[MIT](LICENSE) © Darius James
