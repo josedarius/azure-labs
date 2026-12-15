@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars, or let deploy.ps1 pass the values on the command line.
+prefix        = "lab13"
+environment   = "dev"
+location      = "westeurope"
+address_space = "10.60.0.0/22"
+
+subnets = {
+  app  = 2
+  data = 2
+}
+
+tags = {
+  Owner = "you@example.com"
+}
