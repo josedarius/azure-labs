@@ -21,6 +21,8 @@ Each lab goes with a post or a learning path on [cloudwithdarius.de](https://clo
 | 08 | [Budgets and cost alerts](labs/08-budgets-and-cost-alerts) | Beginner | Budgets, forecast alerts, action groups, cost data latency |
 | 09 | [From portal to code, your first Bicep file](labs/09-first-bicep-file) | Beginner | Bicep parameters, modules, .bicepparam files, what-if, repeatable deployments, drift |
 | 10 | [Policy as code, the landing zone baseline](labs/10-policy-baseline) | Intermediate | Custom initiatives, management group assignments, report-only rollout, remediation |
+| 11 | [Logging, Defender for Cloud and the security baseline](labs/11-security-baseline) | Intermediate | Activity log to Log Analytics, RBAC change alerts, security contacts, Defender plans, secure score |
+| 12 | [A Bicep pipeline with workload identity federation](labs/12-pipeline-workload-identity) | Intermediate | GitHub Actions, OIDC without secrets, what-if on pull requests, environment approvals |
 
 More labs are added as the learning paths grow.
 
