@@ -1,0 +1,10 @@
+# Written by the lab scripts, specific to your subscription
+infra/backend.hcl
+infra/*.auto.tfvars.json
+infra/terraform.tfvars
+
+# Terraform working files
+infra/.terraform/
+infra/tfplan
+*.tfstate
+*.tfstate.*

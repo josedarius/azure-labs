@@ -65,3 +65,26 @@ jobs:
         run: |
           pip install ruff
           ruff check labs
+
+  terraform:
+    name: Terraform (fmt + validate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Format
+        run: terraform fmt -check -recursive labs
+
+      - name: Validate every Terraform folder
+        run: |
+          set -e
+          find labs -name '*.tf' -printf '%h\n' | sort -u | while read -r dir; do
+            echo "::group::$dir"
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+            echo "::endgroup::"
+          done
