@@ -1,0 +1,123 @@
+# Infrastructure pipeline for Lab 12
+#
+# Pull request : lint, then what-if, posted as a comment on the PR
+# Merge to main: deploy, after approval on the "production" environment
+#
+# Signs in to Azure with workload identity federation (OIDC). There is no client
+# secret anywhere: GitHub issues a short-lived token for this run, and Entra ID
+# trusts it only for this repository and only for the subjects set up by
+# setup-federation.ps1.
+#
+# Copy this file to .github/workflows/infrastructure.yml in your repository.
+#
+# Author: Darius James · https://cloudwithdarius.de
+
+name: infrastructure
+
+on:
+  pull_request:
+    paths:
+      - 'infra/**'
+      - '.github/workflows/infrastructure.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'infra/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infrastructure-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+  INFRA_PREFIX: ${{ vars.INFRA_PREFIX }}
+  INFRA_OWNER: ${{ vars.INFRA_OWNER }}
+  INFRA_ENVIRONMENT: prod
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build and lint
+        run: |
+          az bicep install
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+          az bicep lint --file infra/main.bicep
+          az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
+
+  preview:
+    if: github.event_name == 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write        # lets the job request an OIDC token from GitHub
+      pull-requests: write   # lets the job comment on the PR
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Sign in to Azure (no secrets)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: What-if
+        run: |
+          set -o pipefail
+          az deployment group what-if \
+            --resource-group "$RESOURCE_GROUP" \
+            --template-file infra/main.bicep \
+            --parameters infra/main.bicepparam \
+            --no-prompt 2>&1 | sed -r 's/\x1B\[[0-9;]*[A-Za-z]//g' > whatif.txt
+          cat whatif.txt
+
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "### What-if for \`$RESOURCE_GROUP\`"
+            echo
+            echo '```text'
+            tail -c 60000 whatif.txt
+            echo '```'
+            echo
+            echo "_Commit ${GITHUB_SHA::7}, run [#${GITHUB_RUN_NUMBER}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})_"
+          } > comment.md
+          gh pr comment "$PR" --body-file comment.md --edit-last || gh pr comment "$PR" --body-file comment.md
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: production   # protection rules (required reviewers) apply here
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Sign in to Azure (no secrets)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy
+        run: |
+          az deployment group create \
+            --name "infra-${GITHUB_RUN_NUMBER}" \
+            --resource-group "$RESOURCE_GROUP" \
+            --template-file infra/main.bicep \
+            --parameters infra/main.bicepparam \
+            --output table
